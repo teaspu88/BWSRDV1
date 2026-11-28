@@ -68,6 +68,11 @@ html{scroll-behavior:smooth;scroll-padding-top:48px}
 .hb .tr i.dark{color:var(--fg)}
 .hb b{text-align:right;font-variant-numeric:tabular-nums}
 .hb .tr u{position:absolute;top:-3px;bottom:-3px;border-left:2px dashed #C8962E}
+.stg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.sg{border:1px solid var(--line);border-top:4px solid #8FA39B;border-radius:8px;padding:12px;font-size:13px;background:#fff}
+.sg h4{margin:0 0 6px;font-size:15px;color:var(--deep)}.sg b{display:block;font-size:12px;color:var(--muted);margin-top:4px}.sg p{margin:2px 0 6px}
+.sg[data-st=Normal]{border-top-color:#4C8C7A}.sg[data-st=Watch]{border-top-color:#C8962E}.sg[data-st=Alert]{border-top-color:#D9792B}.sg[data-st=Emergency]{border-top-color:#B23A2E}
+.sg.cur{background:var(--tint);box-shadow:0 0 0 2px var(--pine) inset}.sg.cur h4::after{content:"  Current";font-size:11px;color:#fff;background:var(--pine);border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:2px}
 .more{margin-top:12px;background:var(--tint);color:var(--pine);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;font-weight:bold;cursor:pointer}
 .more:hover{background:#D5E8DF}
 .more:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
@@ -119,7 +124,7 @@ a{color:var(--pine);font-weight:bold}
   <section class="grid2">
   <div class="card now" id="now"><div class="row"><h2 id="now-h">What to do now</h2><span class="badge b-none" id="now-b"></span></div>
     <p class="small" id="now-why" style="margin:4px 0 0"></p><ul class="do" id="now-do"></ul>
-    <p class="small">Suggested household actions based on the Plan's dry-season stages (Section 9.16). The Water Resources Board declares the official stage on the advice of BWD, CEPMO, and CDRRMO.</p></div>
+    <p class="small">Suggested household actions based on the Plan's dry-season stages (Section 9.16). The Water Resources Board declares the official stage on the advice of BWD, CEPMO, and CDRRMO. <a href="#stages">What each stage means: see the four dry-season stages under Dry season and El Ni&ntilde;o watch.</a></p></div>
   <div class="card"><h2>Is my water safe?</h2><div class="kv" id="safe-kv"></div>
     <div class="insight" style="margin-top:12px"><h3>If your water looks cloudy, smells, or tastes odd</h3><ul><li>Do not drink it. Boil drinking water at a rolling boil for at least one minute, or use water from a trusted source.</li><li>Report it to BWD, or to HSO for delivered and refilling-station water.</li></ul></div></div>
   </section>
@@ -163,6 +168,15 @@ a{color:var(--pine);font-weight:bold}
         <div class="rlegend"><span><i style="border-color:#8FA39B"></i>100% normal</span><span><i style="border-color:#C8962E"></i>80% Watch</span><span><i style="border-color:#D9792B"></i>60% Alert</span><span><i style="border-color:#B23A2E"></i>40% Emergency</span></div>
         <div class="chart" id="c-rain" style="min-height:230px"></div><p class="small" id="rain-src"></p></div>
     </div>
+    <div id="stages" style="margin-top:16px"><h3>The four dry-season stages</h3>
+      <p class="small" style="margin:0 0 8px">What each stage means and what happens. The current stage is highlighted.</p>
+      <div class="stg">
+        <div class="sg" data-st="Normal"><h4>1. Normal</h4><b>When</b><p>Supply and demand within the usual range.</p><b>What happens</b><p>Routine monitoring; conservation messages; leak repair; rain tanks filled.</p></div>
+        <div class="sg" data-st="Watch"><h4>2. Watch</h4><b>When</b><p>Low rainfall outlook from PAGASA; falling well levels or spring flows.</p><b>What happens</b><p>Public advisories; saving water in public facilities; checks on delivered water quality.</p></div>
+        <div class="sg" data-st="Alert"><h4>3. Alert</h4><b>When</b><p>Supply clearly below demand in several barangays.</p><b>What happens</b><p>Revised schedules, households and health first; limits on car washing and other non-essential uses; delivery to poorly served barangays.</p></div>
+        <div class="sg" data-st="Emergency"><h4>4. Emergency</h4><b>When</b><p>Severe shortage or contamination that threatens health.</p><b>What happens</b><p>Declaration through CDRRMO; emergency delivery points; reserve sources; daily water testing.</p></div>
+      </div>
+      <p class="small" style="margin-top:8px">Until numeric triggers are set from BWD records and the hydrological study, the Water Resources Board declares each stage on the advice of BWD, CEPMO, and CDRRMO. The protocol is drilled every year before the dry season. Source: IWRM Plan, Section 9.16.</p></div>
     <div class="insight"><h3>What the numbers mean</h3><ul id="insights"></ul>
       <p class="small"><b>Why these readings matter.</b> Rainfall refills the aquifer and springs. Well levels show whether the aquifer is being drawn down faster than it refills. Spring flow shows what households outside BWD can rely on. BWD production shows what can reach taps. Together they tell the city when to move from Watch to Alert and start rationing early, before taps run dry.</p></div>
   </section>
@@ -482,6 +496,7 @@ function citizen(){
   if(!st){const e=[...DRT].reverse().find(r=>r.enso);if(e&&/El Nino/i.test(e.enso)){st='Watch';why=`No monthly readings yet. PAGASA has an ${nino(e.enso)} in effect (${e.month}), so households should prepare.`;}else{st='Normal';why='No dry-season stage has been declared.';}}
   const sec=document.getElementById('now');sec.className='card now st-'+st;
   document.getElementById('now-h').textContent='What to do now: '+st;const b=document.getElementById('now-b');b.textContent=st;b.className='badge b-'+st;
+  document.querySelectorAll('.sg').forEach(x=>x.classList.toggle('cur',x.dataset.st===st));
   document.getElementById('now-why').textContent=why;const ul=document.getElementById('now-do');ul.replaceChildren();DO[st].forEach(t=>ul.appendChild(el('li',t)));
 }
 function residents(){
