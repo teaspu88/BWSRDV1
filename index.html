@@ -116,7 +116,6 @@ a{color:var(--pine);font-weight:bold}
     <div class="tile"><div class="lab">BWD customers' need met</div><div class="big" id="t-bmet">-</div><div class="note" id="t-bmet-n"></div></div>
     <div class="tile tile-wait"><div class="lab">Citywide need met</div><div class="big">After study</div><div class="note">Supply outside BWD is not yet measured. Known once the hydrological study is completed.</div></div>
     <div class="tile"><div class="lab">Water per person</div><div class="big" id="t-lpp">-</div><div class="note" id="t-lpp-n">liters a day</div></div>
-    <div class="tile"><div class="lab">Non-revenue water</div><div class="big" id="t-nrw">-</div><div class="note" id="t-nrw-n">of BWD production lost before it reaches users</div></div>
     <div class="tile"><div class="lab">Forest reserves still green</div><div class="big" id="t-for">-</div><div class="note" id="t-for-n"></div></div>
     <div class="tile"><div class="lab">Phase 1 milestones</div><div class="big" id="t-ms">-</div><div class="note" id="t-ms-n"></div></div>
   </section>
@@ -263,8 +262,6 @@ function render(){
   document.getElementById('t-bmet-n').textContent=L?`${f1(+L.net_bwd_supply)} of ${f1(+L.bwd_requirement)} MLD their ${f0(+L.bwd_connections)} connections need (${L.year})`:'';
   {const pp=pipedPP(L);document.getElementById('t-lpp').textContent=pp?f0(pp)+' L':'-';
    document.getElementById('t-lpp-n').textContent=L?'a day for each person on BWD piped connections (estimate); standard is '+f0(+L.standard)+' L':'liters a day';}
-  document.getElementById('t-nrw').textContent=L?pc(+L.nrw):'-';
-  {const N=OUT.nrw||[],n=N[N.length-1];document.getElementById('t-nrw-n').textContent=L?`of BWD production lost before it reaches users, as reported by BWD (${L.year})`+(n&&num(L.bwd_production)?`. Leaks alone waste about ${f1(+L.bwd_production*n[1]/100)} MLD.`:'.'):'';}
   document.getElementById('t-for').textContent=resA?pc(resR/resA,0):'-';
   document.getElementById('t-for-n').textContent=resA?`${f1(resR)} of ${f1(resA)} ha of proclaimed reserves; ${pc(1-resR/resA,0)} (${f1(resA-resR)} ha) lost. Source: CPDSO.`:'';
   const today=new Date().toISOString().slice(0,10);
