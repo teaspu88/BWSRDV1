@@ -42,6 +42,14 @@ h3{margin:0 0 6px;font-size:14px;color:var(--deep)}
 .watch li{display:flex;gap:8px;align-items:flex-start}
 [hidden]{display:none!important}
 .rlegend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0 10px;font-size:12px;color:#4A6B8A}.rlegend span{display:inline-flex;align-items:center;gap:6px}.rlegend i{display:inline-block;width:20px;border-top:2px dashed}
+.res-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-top:6px}
+.res-head h2{font-size:20px;margin:0}
+.res-head p{margin:0;color:var(--muted)}
+.now{border-left:5px solid var(--teal)}
+.now.st-Watch{border-left-color:#C8962E}.now.st-Alert{border-left-color:#D9792B}.now.st-Emergency{border-left-color:#B23A2E}
+.do{margin:8px 0 0;padding-left:20px;line-height:1.55}
+.do li{margin-bottom:4px}
+.pending{color:#7A5A00;background:#FBEFC4;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:bold;white-space:nowrap}
 .more{margin-top:12px;background:var(--tint);color:var(--pine);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;font-weight:bold;cursor:pointer}
 .more:hover{background:#D5E8DF}
 .more:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
@@ -85,6 +93,14 @@ a{color:var(--pine);font-weight:bold}
     <div class="tile"><div class="lab">Forest cover kept</div><div class="big" id="t-for">-</div><div class="note" id="t-for-n"></div></div>
     <div class="tile"><div class="lab">Phase 1 milestones</div><div class="big" id="t-ms">-</div><div class="note" id="t-ms-n"></div></div>
   </section>
+  <div class="res-head"><h2>For residents: your water, day to day</h2><p>What to do now, and whether your water is safe.</p></div>
+  <section class="grid2">
+  <div class="card now" id="now"><div class="row"><h2 id="now-h">What to do now</h2><span class="badge b-none" id="now-b"></span></div>
+    <p class="small" id="now-why" style="margin:4px 0 0"></p><ul class="do" id="now-do"></ul>
+    <p class="small">Suggested household actions based on the Plan's dry-season stages (Section 9.16). The Water Resources Board declares the official stage on the advice of BWD, CEPMO, and CDRRMO.</p></div>
+  <div class="card"><h2>Is my water safe?</h2><div class="kv" id="safe-kv"></div>
+    <div class="insight" style="margin-top:12px"><h3>If your water looks cloudy, smells, or tastes odd</h3><ul><li>Do not drink it. Boil drinking water at a rolling boil for at least one minute, or use water from a trusted source.</li><li>Report it to BWD, or to HSO for delivered and refilling-station water.</li></ul></div></div>
+  </section>
   <section class="card"><h2>Needs attention: water data and indicators</h2><ul class="watch" id="watch"></ul>
     <ul class="watch" id="watch-more" hidden style="margin-top:10px"></ul>
     <button type="button" class="more" id="more-btn" aria-expanded="false" aria-controls="watch-more"></button></section>
@@ -96,7 +112,7 @@ a{color:var(--pine);font-weight:bold}
     <div class="card"><h2>Water per person against the planning standard</h2>
       <div class="legend"><span><i class="sw" style="background:var(--sky)"></i>Liters per person a day</span><span><i class="sw" style="background:var(--gold)"></i>Planning standard</span></div>
       <div class="chart" id="c-lpp"></div>
-      <p class="small">People in the city on an average day: residents plus visitors present. Daytime students and workers will be added once an agreed figure is available.</p></div>
+      <p class="small" id="lpp-src"></p></div>
   </section>
   <section class="card"><div class="row"><h2>Dry season and El Ni&ntilde;o watch</h2><span class="badge b-none" id="stage">No readings yet</span></div>
     <div class="grid2">
@@ -161,7 +177,7 @@ function render(){
   const done=MS.filter(r=>r.status==='Done').length, overdue=MS.filter(r=>r.status!=='Done'&&r.due&&r.due<today);
   document.getElementById('t-ms').textContent=MS.length?`${done} of ${MS.length}`:'-';
   document.getElementById('t-ms-n').textContent=`done; ${overdue.length} overdue`;
-  watch(L,overdue); comp(L); insights(); lpp(); drought(); reserves(); measures(); chips(); table(); milestones();
+  watch(L,overdue); comp(L); insights(); lpp(); drought(); reserves(); measures(); chips(); table(); milestones(); residents();
 }
 function watch(L,overdue){
   const ul=document.getElementById('watch');ul.replaceChildren();const items=[];
@@ -209,6 +225,8 @@ function comp(L){
 function lpp(){
   const box=document.getElementById('c-lpp');const rows=SUP.filter(x=>num(x.liters_per_person)!==null).sort((a,b)=>+a.year-+b.year);
   if(!rows.length){box.textContent='No yearly data yet.';return;}
+  {const L=rows[rows.length-1],vis=(+L.people_in_city)-(+L.residents),fmt=n=>Math.round(n).toLocaleString('en-US');
+   document.getElementById('lpp-src').textContent=`How ${f0(+L.liters_per_person)} L was computed (${L.year}): water reaching BWD users, ${f1(+L.net_bwd_supply)} MLD (production of ${f1(+L.bwd_production)} MLD less ${pc(+L.nrw)} non-revenue water), divided by ${fmt(+L.people_in_city)} people in the city on an average day. That is ${fmt(+L.residents)} residents plus ${fmt(vis)} visitors present (${fmt(+L.tourists)} tourist arrivals x 3-day stay / 365 days). Planning standard: ${f0(+L.standard)} liters per person a day. Source: Baguio Water District, Supply-Demand (Population) table, pp. 47-50, ${L.year} values. Daytime students and workers will be added once an agreed figure is available.`;}
   const std=num(rows[rows.length-1].standard)||150;const W=Math.max(320,box.clientWidth),H=250,m={t:20,r:10,b:30,l:40};const {add,hover}=svgBox(box,W,H);
   const maxV=nice(Math.max(std,...rows.map(r=>+r.liters_per_person))*1.15), y=v=>H-m.b-(v/maxV)*(H-m.t-m.b);yAxis(add,y,maxV,m,W,4);
   const band=(W-m.l-m.r)/Math.max(rows.length,1), bw=Math.min(band*0.6,80);
@@ -235,6 +253,10 @@ function drought(){
   let stage=d?d.stage:null, label=d?`${d.stage} (${d.month})`:null;
   if(!d&&lastR&&rs.rows===RAIN_EST){const p=lastR.pct;stage=p<0.4?'Emergency':p<0.6?'Alert':p<0.8?'Watch':'Normal';label=`${stage} (${lastR.month}, rainfall only, provisional)`;}
   badge.textContent=label||'No readings yet';badge.className='badge b-'+(stage||'none');
+  if(d){NOW_STAGE=d.stage;NOW_WHY=`Stage declared as of ${d.month}.`;}
+  else if(stage&&lastR){NOW_STAGE=lastR.pct<0.8?'Watch':null;NOW_WHY=lastR.pct<0.8?`Rainfall in ${lastR.month} was about ${pc(lastR.pct,0)} of normal (estimate). No stage has been declared yet, so households should prepare.`:'';}
+  else{NOW_STAGE=null;NOW_WHY='';}
+  citizen();
   const e=[...DRT].reverse().find(r=>r.enso);const L=latestSup();
   const kv=document.getElementById('dw-kv');kv.replaceChildren();
   const pairs=[['PAGASA ENSO status',e?`${nino(e.enso)} (${e.month})`:'Not entered'],['Rainfall, % of normal',lastR?`${pc(lastR.pct,0)} (${lastR.month}${rs.rows===RAIN_EST?', estimate':''})`:'No data'],
@@ -293,6 +315,23 @@ function milestones(){const tb=document.getElementById('ms');tb.replaceChildren(
     const over=r.status!=='Done'&&r.due&&r.due<today;const td=el('td');td.appendChild(el('i',null,'dot '+(r.status==='Done'?'s-on':(over||r.status==='Delayed')?'s-off':r.status==='In progress'?'s-watch':'')));td.appendChild(document.createTextNode(' '+(r.status||'')+(over?', overdue':'')));tr.appendChild(td);tb.appendChild(tr);});}
 
 // Read the Excel tracker
+const DO={Normal:['Fix leaking faucets, toilets, and pipes at home.','Fill and cover rain tanks; keep gutters clean.','Use a basin instead of running water for dishes and washing.'],
+Watch:['Check the water schedule for your barangay.','Store two to three days of water in clean, covered containers.','Reuse rinse water for flushing and plants.','Put off car washing and hosing of floors and pavements.'],
+Alert:['Collect water on your schedule day and store it safely.','No car washing, pavement hosing, or garden sprinklers.','Buy delivered water only from inspected suppliers and report overpricing.','Check on older neighbors, persons with disabilities, and families without storage.'],
+Emergency:['Get water from official delivery points announced by the City and BWD.','Boil or treat drinking water if an advisory is issued.','Follow CDRRMO and BWD announcements.','Report illness that may come from water to HSO.']};
+let NOW_STAGE=null,NOW_WHY='';
+function citizen(){
+  let st=NOW_STAGE,why=NOW_WHY;
+  if(!st){const e=[...DRT].reverse().find(r=>r.enso);if(e&&/El Nino/i.test(e.enso)){st='Watch';why=`No monthly readings yet. PAGASA has an ${nino(e.enso)} in effect (${e.month}), so households should prepare.`;}else{st='Normal';why='No dry-season stage has been declared.';}}
+  const sec=document.getElementById('now');sec.className='card now st-'+st;
+  document.getElementById('now-h').textContent='What to do now: '+st;const b=document.getElementById('now-b');b.textContent=st;b.className='badge b-'+st;
+  document.getElementById('now-why').textContent=why;const ul=document.getElementById('now-do');ul.replaceChildren();DO[st].forEach(t=>ul.appendChild(el('li',t)));
+}
+function residents(){
+  const kv=(id,pairs)=>{const k=document.getElementById(id);k.replaceChildren();pairs.forEach(([a,v])=>{k.appendChild(el('span',a));const c=el('b');if(v===null||v===undefined||v==='')c.appendChild(el('span','Data needed','pending'));else c.textContent=v;k.appendChild(c);});};
+  const s1=IND.find(r=>r.code==='S1')||{};
+  kv('safe-kv',[['Drinking water samples meeting national standards',num(s1.latest)!==null?`${pc(+s1.latest,0)} (${s1.latest_year})`:null],['Boil-water advisories in effect',null],['Refilling stations that passed inspection',null]]);
+}
 function readWorkbook(wb){
   const sh=n=>{const s=wb.Sheets[n];if(!s)throw new Error('The sheet "'+n+'" is missing.');return s;};
   const ws=sh('Indicators'),sd=sh('Supply-Demand'),ms=sh('Milestones'),wt=sh('Watersheds'),dw=sh('Drought Watch'),st=sh('Settings');
