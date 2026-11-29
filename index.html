@@ -56,6 +56,7 @@ h3{margin:0 0 6px;font-size:14px;color:var(--deep)}
 .wbar i{display:block;height:100%}
 .tile-wait{border-top-color:#8FA39B;background:repeating-linear-gradient(135deg,#F4F6F5 0 6px,#fff 6px 12px)}.tile-wait .big{color:#5B6E66;font-size:22px}
 .sbar{display:flex;height:30px;border-radius:4px;overflow:hidden;margin:4px 0 6px}.sbar i{display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:bold;font-style:normal;white-space:nowrap;overflow:hidden}
+.btn-off{opacity:.55;cursor:not-allowed;border:0;font:inherit}
 .btn-dark{background:var(--pine);color:#fff;text-decoration:none}
 html{scroll-behavior:smooth;scroll-padding-top:48px}
 .brand{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.logos{display:flex;gap:14px;align-items:center}.logos img{display:block;width:auto}
@@ -120,7 +121,7 @@ a{color:var(--pine);font-weight:bold}
 </div></div>
 <nav class="nav" aria-label="Sections"><div class="in"><a href="#top">Summary</a><a href="#sec-res">For residents</a><a href="#sec-supply">Supply and demand</a><a href="#sec-dry">Dry season</a><a href="#sec-ws">Watersheds</a><a href="#sec-wells">Deep wells</a><a href="#sec-ind">Indicators</a><a href="#sec-ms">Milestones</a><a href="#sec-pol">Policies</a><a href="#sec-src">Data and sources</a></div></nav>
 <div class="wrap" id="top">
-  <div><p class="lead">Under the leadership of Mayor Benjamin B. Magalong, the City Government of Baguio publishes this dashboard as part of its commitment to good governance, transparency, and accountability. It is one of the tools of the City's Integrated Water Resources Management (IWRM) Plan, 2026-2043. It brings together the best information now available from the City, the Baguio Water District, and national agencies, so that residents, businesses, and partners can see how the city's water is managed, follow the progress of the responsible offices, and take part in securing it. The dashboard is a work in progress. Figures are updated as the offices that own them confirm their data and as the hydrological study is completed. Where data are not yet available, this is shown openly.</p>
+  <div><p class="lead">The City Government of Baguio publishes this dashboard as part of its commitment to good governance, transparency, and accountability. It is one of the tools of the City's Integrated Water Resources Management (IWRM) Plan, 2026-2043. It brings together the best information now available from the City, the Baguio Water District, and national agencies, so that residents, businesses, and partners can see how the city's water is managed, follow the progress of the responsible offices, and take part in securing it. The dashboard is a work in progress. It is updated every quarter, within one month after the quarter ends, and figures are revised as the offices that own them confirm their data and as the hydrological study is completed. Where data are not yet available, this is shown openly.</p>
   <p class="lead-note">Developed by the BRIDGE Project of the Philippine Disaster Resilience Foundation with the City Government of Baguio.</p></div>
   <section class="tiles">
     <div class="tile"><div class="lab">City water requirement</div><div class="big" id="t-req">-</div><div class="note" id="t-req-n"></div>
@@ -239,10 +240,10 @@ a{color:var(--pine);font-weight:bold}
     <div class="legend" id="pol-leg" style="margin-bottom:8px"></div>
     <div class="tw"><table><thead><tr><th>Policy</th><th>Type and issuing body</th><th>Lead</th><th>Status</th><th>Next step</th></tr></thead><tbody id="pol"></tbody></table></div>
     <button type="button" class="more" id="pol-btn" aria-expanded="false"></button></section>
-  <section class="card" id="sec-src"><div class="row"><h2>Data and sources</h2><a class="btn btn-dark" href="Baguio_Water_Security_Dashboard.xlsx" download>Download the data (Excel)</a></div>
-    <p class="small" style="margin:4px 0 10px">All figures on this page come from the file below, which anyone can download, check, and reuse. Each office is responsible for its own data.</p>
+  <section class="card" id="sec-src"><div class="row"><h2>Data and sources</h2><button type="button" class="btn btn-dark btn-off" disabled aria-disabled="true" title="Data download will be available soon">Download the data (Excel)</button></div>
+    <p class="small" style="margin:4px 0 10px">Each office is responsible for its own data. The data behind this page will be available for download soon.</p>
     <div class="tw"><table class="src"><thead><tr><th>Data</th><th>Provided by</th><th>How often</th><th>Status</th></tr></thead><tbody>
-      <tr><td>BWD production, losses, connections, and billed use</td><td>Baguio Water District</td><td>Yearly; monthly in the dry season</td><td>2025 data. The processed data in this dashboard can be downloaded above. For other data, contact BWD.</td></tr>
+      <tr><td>BWD production, losses, connections, and billed use</td><td>Baguio Water District</td><td>Yearly; monthly in the dry season</td><td>2025 data. For other data, contact BWD.</td></tr>
       <tr><td>City water requirement and population</td><td>BWD projection; PSA; CPDSO</td><td>Yearly</td><td>In</td></tr>
       <tr><td>Rainfall and El Ni&ntilde;o status</td><td>PAGASA</td><td>Monthly</td><td>Estimate shown until PAGASA readings are entered</td></tr>
       <tr><td>Groundwater levels and spring flow</td><td>IWRM Unit; BWD; CEPMO</td><td>Monthly</td><td><span class="pending">Data needed</span></td></tr>
