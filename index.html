@@ -286,7 +286,7 @@ function render(){
   if(O&&L&&num(L.residents)!==null){const sd=+L.standard||150,rs=(+L.residents)*sd/1e6/(+L.water_need),r=O.req*rs,v=O.req-r;
     document.getElementById('t-rq-res').textContent=f1(r)+' MLD';document.getElementById('t-rq-tou').textContent=f1(v)+' MLD';
     const psa=num(META.psa_pop),pm=psa?psa*sd/1e6:null;
-    document.getElementById('t-rq-fn').textContent=`At ${f0(sd)} L a person a day: ${f0(+L.residents)} residents and ${f0(Math.round(+L.tourists*3/365))} tourists on an average day (BWD, ${L.year}). PSA ${META.psa_year||2024} counts ${f0(psa||0)} residents (${pm?f1(pm):'-'} MLD); the hydrological study will reconcile the two and add businesses and others.`;}
+    document.getElementById('t-rq-fn').textContent=`Computed at ${f0(sd)} liters a person a day for ${f0(+L.residents)} residents and ${f0(Math.round(+L.tourists*3/365))} tourists on an average day (BWD, ${L.year}). The PSA ${META.psa_year||2024} census counts fewer residents, ${f0(psa||0)} (about ${pm?f1(pm):'-'} MLD). The difference between the PSA and City figures, and the needs of businesses and others, will be settled in the hydrological study.`;}
   document.getElementById('t-bmet').textContent=bm!==null?pc(bm,0):'-';
   document.getElementById('t-bmet-n').textContent=L?`${f1(+L.net_bwd_supply)} of ${f1(+L.bwd_requirement)} MLD their ${f0(+L.bwd_connections)} connections need (${L.year})`:'';
   {const r2=IND.find(r=>r.code==='R2'),h=r2&&num(r2.latest);const e=document.getElementById('t-hrs');e.textContent=h!==null&&h!==undefined?f0(h)+' hrs a day':'No data yet';
